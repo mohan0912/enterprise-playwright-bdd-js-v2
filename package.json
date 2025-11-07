@@ -1,0 +1,28 @@
+{
+  "name": "enterprise-playwright-bdd-js",
+  "version": "1.0.0",
+  "description": "Enterprise-grade Playwright BDD (Cucumber + JavaScript) test automation framework",
+  "type": "commonjs",
+  "private": true,
+  "scripts": {
+    "test": "npm run cucumber",
+    "cucumber": "cucumber-js --publish-quiet --require-module @babel/register --require src/hooks/hooks.js --require src/steps --format progress:stdout --format @cucumber/formatter-pretty",
+    "playwright:install": "playwright install --with-deps",
+    "clean": "rm -rf test-results allure-results",
+    "lint": "eslint . --ext .js"
+  },
+  "dependencies": {
+    "@cucumber/cucumber": "^10.0.0",
+    "playwright": "^1.45.0",
+    "chai": "^4.4.1",
+    "dotenv": "^16.4.1",
+    "axios": "^1.7.3",
+    "ws": "^8.16.0",
+    "uuid": "^9.0.1",
+    "allure-js-commons": "^2.0.0"
+  },
+  "devDependencies": {
+    "@cucumber/formatter-pretty": "^0.2.2",
+    "eslint": "^8.57.0"
+  }
+}
